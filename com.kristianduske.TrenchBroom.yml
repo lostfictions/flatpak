@@ -1,0 +1,28 @@
+app-id: com.kristianduske.TrenchBroom
+runtime: org.kde.Platform
+runtime-version: "6.10"
+sdk: org.kde.Sdk
+command: trenchbroom
+rename-icon: trenchbroom
+rename-mime-file: "trenchbroom.xml"
+rename-desktop-file: "trenchbroom.desktop"
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --filesystem=home
+  - --env=TMPDIR=/var/tmp
+    # required to fix cursor scaling on wayland, especially with fractional scaling
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+modules:
+  - name: trenchbroom
+    buildsystem: simple
+    sources:
+      - type: archive
+        url: https://github.com/TrenchBroom/TrenchBroom/releases/download/v2026.1/TrenchBroom-Linux-x86_64-v2026.1-Release.zip
+        sha256: c92f325668ee5d4e8df375580926ef371013b5624255da3e47c22d134bdfcd2c
+    build-commands:
+      - ./TrenchBroom.AppImage --appimage-extract
+      - cp -a squashfs-root/usr/. /app/
+

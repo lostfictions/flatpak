@@ -1,0 +1,4 @@
+.flatpak-builder/
+flatpak-build-tmp/
+flatpak-build-tmp-repo/
+libarchive-tools/
