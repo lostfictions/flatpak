@@ -1,0 +1,40 @@
+app-id: ru.warmplace.sunvox
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: sunvox
+finish-args:
+  # - --share=ipc
+  # - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+modules:
+  - name: sunvox
+    buildsystem: simple
+    sources:
+      - type: archive
+        url: https://warmplace.ru/soft/sunvox/sunvox-2.1.4d.zip
+        sha256: acd94ae4acd6ab60bee1f5ba117082cd2ea51f7e87871f1776d11cfd24a59880
+      - type: file
+        path: sunvox-icon.png
+    build-commands:
+      # Preserve the original relative layout so sunvox can find
+      # effects/, curves/, instruments/ next to its own binary.
+      - install -d /app/share/sunvox
+      - cp -r effects /app/share/sunvox/
+      - cp -r curves /app/share/sunvox/
+      - cp -r instruments /app/share/sunvox/
+      - install -Dm755 "sunvox/linux_x86_64/sunvox" /app/share/sunvox/sunvox/linux_x86_64/sunvox
+      - install -d /app/bin
+      - ln -s /app/share/sunvox/sunvox/linux_x86_64/sunvox /app/bin/sunvox
+      - install -Dm644 sunvox-icon.png /app/share/icons/hicolor/128x128/apps/ru.warmplace.sunvox.png
+      - |
+        install -d /app/share/applications
+        cat > /app/share/applications/ru.warmplace.sunvox.desktop <<'EOF'
+        [Desktop Entry]
+        Type=Application
+        Name=SunVox
+        Exec=sunvox
+        Icon=ru.warmplace.sunvox
+        EOF
